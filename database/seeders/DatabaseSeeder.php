@@ -13,11 +13,16 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
+        // Create a default test user
         User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
+            'role' => 'customer',
+        ]);
+
+        // Create demo appointment booking data
+        $this->call([
+            AppointmentBookingSeeder::class,
         ]);
     }
 }

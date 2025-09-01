@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\AppointmentBookingController;
+use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -10,14 +12,16 @@ Route::get('/health-check', function () {
     ]);
 })->name('health-check');
 
-Route::get('/', function () {
-    return Inertia::render('welcome');
-})->name('home');
+// Main appointment booking page (home page)
+Route::get('/', [AppointmentBookingController::class, 'index'])->name('home');
+
+// Appointment booking routes
+Route::get('/book/{business}/{service}', [AppointmentBookingController::class, 'show'])->name('booking.show');
+Route::post('/appointments', [AppointmentBookingController::class, 'store'])->middleware('auth')->name('appointments.store');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::get('dashboard', function () {
-        return Inertia::render('dashboard');
-    })->name('dashboard');
+    // Dashboard routes (role-based)
+    Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
 });
 
 require __DIR__.'/settings.php';
